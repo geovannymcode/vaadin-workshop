@@ -50,11 +50,11 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- Vaadin Charts -->
-    <dependency>
-        <groupId>com.vaadin</groupId>
-        <artifactId>vaadin-charts-flow</artifactId>
-    </dependency>
+
+        <dependency>
+            <groupId>com.vaadin</groupId>
+            <artifactId>hilla-spring-boot-starter</artifactId>
+        </dependency>
 
     <!-- HTTP Client para consumir API -->
     <dependency>
