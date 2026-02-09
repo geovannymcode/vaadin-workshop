@@ -12,3 +12,22 @@
 node_modules/
 src/main/frontend/generated/
 vite.generated.ts
+
+
+# Java
+target/
+
+# Node / Hilla
+node_modules/
+frontend/generated/
+frontend/.vite/
+
+# IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
