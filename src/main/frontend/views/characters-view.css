@@ -1,0 +1,37 @@
+.characters-view {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--lumo-secondary-text-color);
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+.results-count {
+    font-weight: 600;
+    color: var(--lumo-primary-text-color);
+    margin: 1rem 0;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
