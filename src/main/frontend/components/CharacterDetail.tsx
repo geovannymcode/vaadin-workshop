@@ -45,6 +45,13 @@ export default function CharacterDetail({ character, onClose }: CharacterDetailP
                         </span>
                     </div>
 
+                    <div className="info-row">
+                        <span className="info-label">💥 Total Ki:</span>
+                        <span className="info-value power-value">
+                            {character.maxKi || 'Desconocido'}
+                        </span>
+                    </div>
+
                     {character.affiliation && (
                         <div className="info-row">
                             <span className="info-label">🛡️ Afiliación:</span>
