@@ -10,35 +10,72 @@ import CharacterDetail from "../components/CharacterDetail";
 import CharacterDTO from "Frontend/generated/com/geovannycode/dto/CharacterDTO";
 import "./characters-view.css";
 
+const PAGE_LIMIT = 5;
+
 export default function CharactersView() {
   const [characters, setCharacters] = useState<CharacterDTO[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filteredCharacters, setFilteredCharacters] = useState<CharacterDTO[]>(
-    [],
-  );
   const [selectedCharacter, setSelectedCharacter] =
     useState<CharacterDTO | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
+  const [hasFirst, setHasFirst] = useState(false);
+  const [hasPrevious, setHasPrevious] = useState(false);
+  const [hasNext, setHasNext] = useState(false);
+  const [hasLast, setHasLast] = useState(false);
+
   useEffect(() => {
-    loadCharacters();
+    loadCharacters(1);
   }, []);
 
-  const loadCharacters = async () => {
+  const loadCharacters = async (page: number) => {
     setLoading(true);
     try {
-      const result = await DragonBallEndpoint.getCharacters(1, 20);
-      const filteredResult = (result ?? []).filter(
-        (char): char is CharacterDTO => char !== undefined,
+      const result = await DragonBallEndpoint.getCharactersPaged(
+        page,
+        PAGE_LIMIT,
       );
-      setCharacters(filteredResult);
-      setFilteredCharacters(filteredResult);
+      if (result) {
+        const items = (result.items ?? []).filter(
+          (char): char is CharacterDTO => char !== undefined,
+        );
+        setCharacters(items);
+
+        if (result.meta) {
+          setCurrentPage(result.meta.currentPage ?? 1);
+          setTotalPages(result.meta.totalPages ?? 1);
+          setTotalItems(result.meta.totalItems ?? 0);
+        }
+
+        if (result.links) {
+          setHasFirst(!!result.links.first);
+          setHasPrevious(!!result.links.previous);
+          setHasNext(!!result.links.next);
+          setHasLast(!!result.links.last);
+        }
+      }
     } catch (error) {
       console.error("Error loading characters:", error);
     } finally {
       setLoading(false);
     }
   };
+
+  const goToFirst = () => loadCharacters(1);
+  const goToPrevious = () => loadCharacters(Math.max(1, currentPage - 1));
+  const goToNext = () => loadCharacters(Math.min(totalPages, currentPage + 1));
+  const goToLast = () => loadCharacters(totalPages);
+
+  const filteredCharacters = searchQuery
+    ? characters.filter(
+        (c) =>
+          c.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          c.race?.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
+    : characters;
 
   if (loading) {
     return (
@@ -82,7 +119,7 @@ export default function CharactersView() {
           style={{ flex: 1 }}
           clearButtonVisible
         />
-        <Button theme="primary" onClick={loadCharacters}>
+        <Button theme="primary" onClick={() => loadCharacters(currentPage)}>
           🔄 Actualizar
         </Button>
       </HorizontalLayout>
@@ -92,7 +129,10 @@ export default function CharactersView() {
         {filteredCharacters.length === 0 ? (
           <span>😢 No se encontraron guerreros</span>
         ) : (
-          <span>⚡ {filteredCharacters.length} guerrero(s) encontrado(s)</span>
+          <span>
+            ⚡ Mostrando {filteredCharacters.length} de {totalItems}{" "}
+            guerrero(s) — Página {currentPage} de {totalPages}
+          </span>
         )}
       </div>
 
@@ -105,6 +145,37 @@ export default function CharactersView() {
             onClick={() => handleCharacterClick(character)}
           />
         ))}
+      </div>
+
+      {/* Pagination Buttons */}
+      <div className="pagination-controls">
+        <Button
+          theme="secondary"
+          disabled={!hasFirst || currentPage === 1}
+          onClick={goToFirst}
+        >
+          ⏮ First
+        </Button>
+        <Button
+          theme="secondary"
+          disabled={!hasPrevious}
+          onClick={goToPrevious}
+        >
+          ◀ Previous
+        </Button>
+        <span className="page-indicator">
+          {currentPage} / {totalPages}
+        </span>
+        <Button theme="secondary" disabled={!hasNext} onClick={goToNext}>
+          Next ▶
+        </Button>
+        <Button
+          theme="secondary"
+          disabled={!hasLast || currentPage === totalPages}
+          onClick={goToLast}
+        >
+          Last ⏭
+        </Button>
       </div>
 
       {/* Character Detail Modal */}
