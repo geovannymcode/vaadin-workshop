@@ -1,0 +1,133 @@
+.about-view {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about-hero {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    border-radius: 16px;
+    padding: 2.5rem;
+    color: white;
+    text-align: center;
+}
+
+.about-hero-title {
+    font-size: 2rem;
+    margin: 0 0 1rem;
+}
+
+.about-hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.95;
+}
+
+.about-tech-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem;
+}
+
+.about-tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: var(--lumo-base-color);
+    border: 2px solid var(--lumo-contrast-10pct);
+    border-radius: 12px;
+    box-shadow: var(--lumo-box-shadow-s);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-tech-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lumo-box-shadow-m);
+}
+
+.about-tech-card .about-tech-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--lumo-primary-color);
+}
+
+.about-tech-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--lumo-primary-text-color);
+}
+
+.about-tech-desc {
+    font-size: 0.85rem;
+    color: var(--lumo-secondary-text-color);
+    line-height: 1.4;
+}
+
+.about-card {
+    background: var(--lumo-base-color);
+    border: 2px solid var(--lumo-contrast-10pct);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--lumo-box-shadow-s);
+}
+
+.about-card-title {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    color: var(--lumo-primary-text-color);
+}
+
+.about-card p {
+    line-height: 1.7;
+    color: var(--lumo-secondary-text-color);
+    margin: 0;
+}
+
+.about-card a {
+    color: var(--lumo-primary-color);
+}
+
+.about-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.about-features-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--lumo-contrast-5pct);
+    color: var(--lumo-secondary-text-color);
+    line-height: 1.5;
+}
+
+.about-features-list li:last-child {
+    border-bottom: none;
+}
+
+.about-features-list li strong {
+    color: var(--lumo-primary-text-color);
+}
+
+.about-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--lumo-primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.about-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}

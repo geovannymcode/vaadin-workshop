@@ -1,0 +1,65 @@
+.navbar-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 var(--lumo-space-m);
+}
+
+.navbar-title {
+    font-size: var(--lumo-font-size-l);
+    margin: var(--lumo-space-m);
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-badge {
+    font-size: var(--lumo-font-size-xs);
+    padding: 0.2em 0.6em;
+    border-radius: var(--lumo-border-radius-m);
+    background: var(--lumo-success-color-10pct);
+    color: var(--lumo-success-text-color);
+    font-weight: 600;
+}
+
+.drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--lumo-space-s);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--lumo-border-radius-m);
+    text-decoration: none;
+    color: var(--lumo-secondary-text-color);
+    font-weight: 500;
+    font-size: var(--lumo-font-size-s);
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background: var(--lumo-contrast-5pct);
+    color: var(--lumo-primary-text-color);
+}
+
+.nav-link.active {
+    background: var(--lumo-primary-color-10pct);
+    color: var(--lumo-primary-color);
+    font-weight: 600;
+}
+
+.nav-link vaadin-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.main-content {
+    height: 100%;
+    overflow: auto;
+}
