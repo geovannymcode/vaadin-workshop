@@ -3,7 +3,6 @@ package com.geovannycode.views;
 import com.geovannycode.views.dashboard.DashboardView;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
-import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -22,25 +21,41 @@ public class MainLayout extends AppLayout {
     }
 
     private void createHeader() {
-
-        H1 logo = new H1("🐉 Dragon Ball Vaadin");
-
-        logo.addClassNames(
-                LumoUtility.FontSize.LARGE,
-                LumoUtility.Margin.MEDIUM);
-
-        logo.getStyle()
-                .set("background", "linear-gradient(45deg, #ff6b35, #f7931e)")
-                .set("-webkit-background-clip", "text")
-                .set("-webkit-text-fill-color", "transparent");
-
         DrawerToggle toggle = new DrawerToggle();
 
-        Span badge = new Span("Workshop");
-        badge.getElement().getThemeList().add("badge");
-        badge.getElement().getThemeList().add("success");
+        Span dragonEmoji = new Span("🐉");
+        dragonEmoji.getStyle()
+                .set("font-size", "1.5rem");
 
-        HorizontalLayout header = new HorizontalLayout(toggle, logo, badge);
+        Span logoText = new Span("Dragon Ball");
+        logoText.getStyle()
+                .set("font-size", "var(--lumo-font-size-l)")
+                .set("font-weight", "700")
+                .set("color", "var(--lumo-primary-text-color)");
+
+        Span vaadinText = new Span("Vaadin");
+        vaadinText.getStyle()
+                .set("font-size", "var(--lumo-font-size-l)")
+                .set("font-weight", "700")
+                .set("color", "#f7931e");
+
+        HorizontalLayout logoGroup = new HorizontalLayout(dragonEmoji, logoText, vaadinText);
+        logoGroup.setSpacing(false);
+        logoGroup.setAlignItems(FlexComponent.Alignment.CENTER);
+        logoGroup.getStyle().set("gap", "0.4rem");
+
+        Span badge = new Span("Workshop");
+        badge.getStyle()
+                .set("background", "linear-gradient(135deg, #ff6b35, #f7931e)")
+                .set("color", "white")
+                .set("padding", "0.2em 0.75em")
+                .set("border-radius", "20px")
+                .set("font-size", "var(--lumo-font-size-xs)")
+                .set("font-weight", "600")
+                .set("letter-spacing", "0.5px")
+                .set("text-transform", "uppercase");
+
+        HorizontalLayout header = new HorizontalLayout(toggle, logoGroup, badge);
         header.setDefaultVerticalComponentAlignment(
                 FlexComponent.Alignment.CENTER);
         header.setWidthFull();
@@ -61,6 +76,10 @@ public class MainLayout extends AppLayout {
         SideNavItem charactersItem = new SideNavItem("Personajes", "characters-view");
         charactersItem.setPrefixComponent(VaadinIcon.USERS.create());
         nav.addItem(charactersItem);
+
+        SideNavItem aboutItem = new SideNavItem("About", "about-view");
+        aboutItem.setPrefixComponent(VaadinIcon.INFO_CIRCLE.create());
+        nav.addItem(aboutItem);
 
         addToDrawer(nav);
     }
