@@ -10,7 +10,7 @@ import CharacterDetail from "../components/CharacterDetail";
 import CharacterDTO from "Frontend/generated/com/geovannycode/dto/CharacterDTO";
 import "./characters-view.css";
 
-const PAGE_LIMIT = 5;
+const PAGE_LIMIT = 8;
 
 export default function CharactersView() {
   const [characters, setCharacters] = useState<CharacterDTO[]>([]);

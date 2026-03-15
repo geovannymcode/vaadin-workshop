@@ -6,21 +6,37 @@
     padding: 0 var(--lumo-space-m);
 }
 
-.navbar-title {
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.logo-emoji {
+    font-size: 1.5rem;
+}
+
+.logo-text {
     font-size: var(--lumo-font-size-l);
-    margin: var(--lumo-space-m);
-    background: linear-gradient(45deg, #ff6b35, #f7931e);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    color: var(--lumo-primary-text-color);
+}
+
+.logo-accent {
+    font-size: var(--lumo-font-size-l);
+    font-weight: 700;
+    color: #f7931e;
 }
 
 .navbar-badge {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    padding: 0.2em 0.75em;
+    border-radius: 20px;
     font-size: var(--lumo-font-size-xs);
-    padding: 0.2em 0.6em;
-    border-radius: var(--lumo-border-radius-m);
-    background: var(--lumo-success-color-10pct);
-    color: var(--lumo-success-text-color);
     font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .drawer-content {
